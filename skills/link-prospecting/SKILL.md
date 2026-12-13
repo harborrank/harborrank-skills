@@ -11,7 +11,7 @@ Find realistic pages, sites, and authors that might reference the user's page, p
 
 ## Step 0: Check connection
 
-Before any other step, confirm the HarborRank MCP tools are loaded. Look for `get_domain_overview` or `list_leads` among your tools, including deferred tools you can load (the name may carry a prefix such as `mcp__harborrank__`). If they are there, call `whoami`: it uses no credits, confirms the user is signed in, and returns `creditsRemaining` for budgeting the run. Do not call a research tool to test the connection.
+Before any other step, confirm the HarborRank MCP tools are loaded. Look for `get_domain_overview` or `list_saved_businesses` among your tools, including deferred tools you can load (the name may carry a prefix such as `mcp__harborrank__`). If they are there, call `whoami`: it uses no credits, confirms the user is signed in, and returns `creditsRemaining` for budgeting the run. Do not call a research tool to test the connection.
 
 If neither tool is available, or `whoami` fails because the user is not signed in, tell the user plainly: "HarborRank isn't connected, so I can't pull live HarborRank data yet." Then tell them how to connect it:
 
@@ -28,7 +28,7 @@ Do not stop there. Continue in fallback mode (below). If the user connects Harbo
 
 ### Plan limits
 
-On hosted HarborRank, research tools spend credits. New accounts start with a 7-day free trial (1,000 research credits, one project); paid plans start at $29/month with 15,000 credits. Search Console, saved keywords, rank tracker reads, and site crawls use no credits. A keyword search costs about 50 credits and a domain overview about 80. Full backlinks, local business research (`research_lead`), and Lighthouse checks need a paid plan; on Free, the backlinks tools return a preview (totals and the top 3 referring domains, about 50 credits) with an upgrade link.
+On hosted HarborRank, research tools spend credits. New accounts start with a 7-day free trial (1,000 research credits, one project); paid plans start at $29/month with 15,000 credits. Search Console, saved keywords, rank tracker reads, and site crawls use no credits. A keyword search costs about 50 credits and a domain overview about 80. Full backlinks, local business research (`research_local_business`), and Lighthouse checks need a paid plan; on Free, the backlinks tools return a preview (totals and the top 3 referring domains, about 50 credits) with an upgrade link.
 
 - If `creditsRemaining` will not cover the planned calls, give the user the estimate and ask before spending. Use the free tools first.
 - If a tool replies that a feature "is included in paid plans", tell the user once which feature needs a paid plan and pass on the upgrade link from the reply, skip that tool for the rest of the run, and finish with the other evidence. Do not retry it.
@@ -45,7 +45,7 @@ Use this mode only when Step 0 finds no connection. It works from web search, pa
 
 - Run the prospecting query patterns through web search instead of `get_serp_results`, then filter prospects as usual.
 - Read prospect pages to qualify relevance and choose the angle.
-- Discover contact paths and draft outreach as usual; those steps already use web and browser tools.
+- Discover contact paths as usual, and draft outreach only when email drafting is on (step 9); those steps already use web and browser tools.
 - Skip competitor backlink analysis.
 
 **Must not estimate**
@@ -129,7 +129,7 @@ Use `get_serp_results` in batches for the most relevant patterns. Send at most 1
    - Alternative or comparison inclusion
    - Expert quote or supporting reference
 8. For the strongest prospects, visit or search the prospect site to find the best contact path.
-9. Draft the requests. If contact details were found, include the source. If not, list the next best contact-discovery path.
+9. Email drafts are a workspace setting, off by default: `whoami` says whether it is on (in its text, and as `meta.emailDrafts`). If it is off, do not draft requests; deliver the prospect table with each angle and contact path, and tell the user once that they can turn on "Draft cover emails" under Local Market Research in HarborRank. If it is on, draft the requests. If contact details were found, include the source. If not, list the next best contact-discovery path.
 
 ## Output format
 
@@ -144,7 +144,7 @@ Then include:
 | Prospect URL | Site/domain | Source | Relevance | Suggested angle | Contact path | Priority |
 | ------------ | ----------- | ------ | --------- | --------------- | ------------ | -------- |
 
-Then provide 2-3 reusable request drafts:
+Then, when email drafting is on for the workspace, provide 2-3 reusable request drafts:
 
 - Resource/list inclusion
 - Article update/reference suggestion

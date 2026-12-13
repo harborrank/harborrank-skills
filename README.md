@@ -71,7 +71,7 @@ One remote server, `https://app.harborrank.com/mcp` (Streamable HTTP, OAuth 2.0 
 | Local rank grids | `run_local_grid`, `get_local_grid` |
 | AI visibility | `ask_ai_models`, `get_ai_brand_visibility`, `get_ai_brand_tracking` |
 | Reports | `get_report`, `create_share_report`, `list_share_reports`, `delete_share_report`, `set_report_branding`, `set_client_report_goals`, `get_client_report_data`, `publish_client_report`, `get_client_report_link` |
-| Local market research | `list_business_categories`, `prospect_leads`, `research_lead`, `get_lead_teardown`, `list_leads`, `update_lead`, `set_lead_competitors`, `set_lead_serp_checks`, `set_lead_top_issues` |
+| Local market research | `list_business_categories`, `save_local_businesses`, `research_local_business`, `get_business_teardown`, `list_saved_businesses`, `update_saved_business`, `set_business_competitors`, `set_business_serp_checks`, `set_business_top_issues` (the old names, such as `prospect_leads` and `list_leads`, keep working until February 11, 2027) |
 | Account and projects | `whoami`, `list_projects`, `create_project`, `delete_project`, `get_upgrade_link` |
 
 ## Check that it works
@@ -136,7 +136,7 @@ If you install the files only, connect [HarborRank MCP](https://harborrank.com/d
 | [`/google-business-profile`](https://harborrank.com/docs/skills/google-business-profile?utm_source=github&utm_medium=readme&utm_campaign=harborrank-skills) | Audit a Google Business Profile against the Maps leaders: categories, services, description, reviews, Q&A, NAP and landing page, with ready-to-paste text. |
 | [`/schema-markup`](https://harborrank.com/docs/skills/schema-markup?utm_source=github&utm_medium=readme&utm_campaign=harborrank-skills) | Find the structured data each page type has, write JSON-LD that matches the visible content, and validate it. |
 | [`/ai-search-visibility`](https://harborrank.com/docs/skills/ai-search-visibility?utm_source=github&utm_medium=readme&utm_campaign=harborrank-skills) | See how often AI assistants send visits and cite the site, which sources they cite instead, and what to change to get cited. |
-| [`/seo-proposal`](https://harborrank.com/docs/skills/seo-proposal?utm_source=github&utm_medium=readme&utm_campaign=harborrank-skills) | Turn a prospect's teardown into an SEO proposal: current state with numbers, opportunity ranges, a 90-day plan, and a cover email. |
+| [`/seo-proposal`](https://harborrank.com/docs/skills/seo-proposal?utm_source=github&utm_medium=readme&utm_campaign=harborrank-skills) | Turn a prospect's teardown into an SEO proposal: current state with numbers, opportunity ranges, a 90-day plan, and a cover email when email drafting is on for the workspace (off by default). |
 | [`/link-prospecting`](https://harborrank.com/docs/skills/link-prospecting?utm_source=github&utm_medium=readme&utm_campaign=harborrank-skills) | Find qualified link prospects and the angle that makes each one relevant. |
 | [`/lead-teardown`](https://harborrank.com/docs/skills/lead-teardown?utm_source=github&utm_medium=readme&utm_campaign=harborrank-skills) | See which local businesses show up in Google Maps for a trade and city, research each one, and get a one-page SEO teardown to share with the business (research needs a paid plan). |
 

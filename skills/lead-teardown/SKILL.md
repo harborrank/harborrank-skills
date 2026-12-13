@@ -11,7 +11,7 @@ Turn a trade and a city into a short list of local businesses worth a closer loo
 
 ## Step 0: Check connection
 
-Before any other step, confirm the HarborRank MCP tools are loaded. Look for `get_domain_overview` or `list_leads` among your tools, including deferred tools you can load (the name may carry a prefix such as `mcp__harborrank__`). If they are there, call `whoami`: it uses no credits, confirms the user is signed in, and returns `creditsRemaining` for budgeting the run. Do not call a research tool to test the connection.
+Before any other step, confirm the HarborRank MCP tools are loaded. Look for `get_domain_overview` or `list_saved_businesses` among your tools, including deferred tools you can load (the name may carry a prefix such as `mcp__harborrank__`). If they are there, call `whoami`: it uses no credits, confirms the user is signed in, and returns `creditsRemaining` for budgeting the run. Do not call a research tool to test the connection.
 
 If neither tool is available, or `whoami` fails because the user is not signed in, tell the user plainly: "HarborRank isn't connected, so I can't pull live HarborRank data yet." Then tell them how to connect it:
 
@@ -28,7 +28,7 @@ Do not stop there. Continue in fallback mode (below). If the user connects Harbo
 
 ### Plan limits
 
-On hosted HarborRank, research tools spend credits. New accounts start with a 7-day free trial (1,000 research credits, one project); paid plans start at $29/month with 15,000 credits. Search Console, saved keywords, rank tracker reads, and site crawls use no credits. A keyword search costs about 50 credits and a domain overview about 80. Full backlinks, local business research (`research_lead`), and Lighthouse checks need a paid plan; on Free, the backlinks tools return a preview (totals and the top 3 referring domains, about 50 credits) with an upgrade link.
+On hosted HarborRank, research tools spend credits. New accounts start with a 7-day free trial (1,000 research credits, one project); paid plans start at $29/month with 15,000 credits. Search Console, saved keywords, rank tracker reads, and site crawls use no credits. A keyword search costs about 50 credits and a domain overview about 80. Full backlinks, local business research (`research_local_business`), and Lighthouse checks need a paid plan; on Free, the backlinks tools return a preview (totals and the top 3 referring domains, about 50 credits) with an upgrade link.
 
 - If `creditsRemaining` will not cover the planned calls, give the user the estimate and ask before spending. Use the free tools first.
 - If a tool replies that a feature "is included in paid plans", tell the user once which feature needs a paid plan and pass on the upgrade link from the reply, skip that tool for the rest of the run, and finish with the other evidence. Do not retry it.
@@ -49,7 +49,7 @@ Use this mode only when Step 0 finds no connection. It works from web search, pa
 - Read their sites: services listed, service area, city pages, calls to action, and obvious gaps.
 - Compare them with the sites that appear at the top of web search for the main trade-and-city query.
 - Apply the shortlist rules (has a website, 20 or more reviews at 4.3 or better, not a chain).
-- Call the result a shortlist, never a teardown. The teardown only works when the owner sees their own numbers, and those come from `research_lead`.
+- Call the result a shortlist, never a teardown. The teardown only works when the owner sees their own numbers, and those come from `research_local_business`.
 
 **Must not estimate**
 
@@ -73,11 +73,11 @@ If the project's SEO folder has `seo-context.md` (see `seo-context`), read it fi
 ## HarborRank MCP tools
 
 - `list_business_categories`: find the exact category slug.
-- `prospect_leads`: pull the Maps listings for the category in the city into the project as businesses (name, site, rating, reviews, coordinates, photo count, categories, hours).
-- `list_leads`: see what is already in the project and its status.
-- `research_lead`: the paid step. For one business it runs the money-keyword SERP checks, the three-point pack check, the top-three profile comparison with Q&A counts, the domain footprint, contact discovery, a 10-page crawl, and optionally the AI Overview check, then writes the teardown. Requires a paid plan on hosted HarborRank.
-- `get_lead_teardown`: the Markdown one-pager for a researched business.
-- `update_lead`: record the owner's name, email, notes and status.
+- `save_local_businesses`: pull the Maps listings for the category in the city into the project as businesses (name, site, rating, reviews, coordinates, photo count, categories, hours).
+- `list_saved_businesses`: see what is already in the project and its status.
+- `research_local_business`: the paid step. For one business it runs the money-keyword SERP checks, the three-point pack check, the top-three profile comparison with Q&A counts, the domain footprint, contact discovery, a 10-page crawl, and optionally the AI Overview check, then writes the teardown. Requires a paid plan on hosted HarborRank.
+- `get_business_teardown`: the Markdown one-pager for a researched business.
+- `update_saved_business`: record the owner's name, email, notes and status.
 - `get_local_serp_results`, `get_google_business_questions`: for a deeper look at one market when the teardown raises a question.
 - `run_local_grid`: where one business shows in Google Maps for one keyword from a square of points around it, saved in the project as a heatmap. A 5x5 grid is 25 Maps searches; 7x7 (Pro and Agency) covers a whole town and makes the clearest picture to share. Paid plans.
 - `create_share_report`: publish the finished work as a read-only page at a shareable link (see "Shareable report" below). Only after the user agrees.
@@ -85,13 +85,13 @@ If the project's SEO folder has `seo-context.md` (see `seo-context`), read it fi
 ## Workflow
 
 1. Confirm the category slug with `list_business_categories` and the city with the user. One trade, one city per run.
-2. `prospect_leads` with the category and city. Report how many were found, added and skipped.
-3. Shortlist before spending credits. From `list_leads`, prefer businesses that have a website, 20 or more reviews at 4.3 or better (a real business that will value the teardown), and sit below the obvious leaders. Skip chains and businesses with no reviews. Tell the user which businesses you will research and the approximate cost (`research_lead` costs about 200 credits each without the AI check).
-4. On the Free plan, `prospect_leads` and `list_leads` work but `research_lead` does not: hand over the shortlist with the data `list_leads` returned and say that teardowns need a paid plan. Otherwise, `research_lead` for each shortlisted business, sequentially. Do not run the AI check unless the user asks; it is the expensive part.
-5. `get_lead_teardown` for each. Read it before handing it over: if a section is thin (no pack points because the listing had no coordinates, no competitors because the SERP was empty) say so rather than sending a half document.
-6. Optional, for the one or two businesses the user will write to first: offer a `run_local_grid` scan for the business's primary keyword, using the name, coordinates and place ID from `list_leads`. It shows where the business disappears across town, which the three-point check only samples. State the point count before running it. If the user is on Pro or Agency and the business serves a whole city, suggest 7x7.
+2. `save_local_businesses` with the category and city. Report how many were found, added and skipped.
+3. Shortlist before spending credits. From `list_saved_businesses`, prefer businesses that have a website, 20 or more reviews at 4.3 or better (a real business that will value the teardown), and sit below the obvious leaders. Skip chains and businesses with no reviews. Tell the user which businesses you will research and the approximate cost (`research_local_business` costs about 200 credits each without the AI check).
+4. On the Free plan, `save_local_businesses` and `list_saved_businesses` work but `research_local_business` does not: hand over the shortlist with the data `list_saved_businesses` returned and say that teardowns need a paid plan. Otherwise, `research_local_business` for each shortlisted business, sequentially. Do not run the AI check unless the user asks; it is the expensive part.
+5. `get_business_teardown` for each. Read it before handing it over: if a section is thin (no pack points because the listing had no coordinates, no competitors because the SERP was empty) say so rather than sending a half document.
+6. Optional, for the one or two businesses the user will write to first: offer a `run_local_grid` scan for the business's primary keyword, using the name, coordinates and place ID from `list_saved_businesses`. It shows where the business disappears across town, which the three-point check only samples. State the point count before running it. If the user is on Pro or Agency and the business serves a whole city, suggest 7x7.
 7. Summarize for the user: for each business, one line with the sharpest gap (the number and the competitor's number), and whether a contact email was found.
-8. Offer to draft cover emails: for each business, a first email and a follow-up to send four days later. If the user accepts:
+8. Cover emails are a workspace setting, off by default. `get_business_teardown` says whether it is on (in its text, and as `meta.emailDrafts`). If it is off, do not draft or offer emails; tell the user once that they can turn on "Draft cover emails" under Local Market Research in HarborRank, and skip the rest of this step and step 9. If it is on, offer to draft cover emails: for each business, a first email and a follow-up to send four days later. If the user accepts:
    - Use only figures that appear in that business's teardown, written exactly as the teardown has them. If a point has no figure in the teardown, leave it out.
    - First email, about 120 words: the business name in the subject, the sharpest gap (their number and the leader's), the first fix, and an offer to send the full teardown. Ask one low-pressure question.
    - Follow-up, about 60 words, in the same thread: one different gap from the teardown. Do not repeat the first email.
@@ -99,7 +99,7 @@ If the project's SEO folder has `seo-context.md` (see `seo-context`), read it fi
    - Address the owner by name only if the teardown found it. If no email was found, say so and do not guess an address.
    - Add the sender's name, postal address, and a one-line opt-out to both emails; ask the user for the address if you do not have it.
    - One first email and one follow-up per business. Do not draft a third message; a business that has not replied after the follow-up is done.
-9. When the user sends: `update_lead` with the owner name and email when known, and status `contacted`. After the follow-up goes out, status `followed_up`; if the business answers, `replied`.
+9. When the user sends: `update_saved_business` with the owner name and email when known, and status `contacted`. After the follow-up goes out, status `followed_up`; if the business answers, `replied`.
 
 ## Output format
 
@@ -111,11 +111,11 @@ Per business:
 - Contact found: yes/no (and confidence)
 - Link or path to the teardown
 
-Then the list of businesses you skipped and why, and the offer to draft cover emails.
+Then the list of businesses you skipped and why, and, when cover emails are on for the workspace, the offer to draft them.
 
 - **Next workflow:** end with one recommended next workflow, the reason for it, and the input it starts from. Default: `seo-project-setup` for any business that replies and becomes a client, so the work starts with goals, positioning, and Search Console. If no business has replied yet, recommend `lead-teardown` for the next trade or city instead.
-- **Check back:** end with one dated follow-up: the date (today plus 5 days, written out, for example "Monday, November 9") and the exact question to ask then: "Which of my businesses need a follow-up email?" Say in one line why it needs that wait: most replies come within a few days, and the businesses' statuses stay in HarborRank (`list_leads`). Add it to the `Follow-ups` list in the SEO folder's `README.md` (create the list if it is missing) so the next session finds it. One follow-up only; don't add reminders or repeat it. If scheduled tasks are available (Cowork and the Claude apps on paid plans), offer once to make this a weekly scheduled task instead, named for the site, so the check runs by itself; the user reviews and confirms the schedule.
-- **Where the output goes:** the teardowns stay in HarborRank on each business (`get_lead_teardown`). Save a copy of each teardown with its email drafts as `research/local/<business-slug>.md`. Save it in the project's SEO folder (see `seo-project-setup`); if there is none, ask once whether to create one or where to save instead. If the user prefers a doc or a sheet and a docs or spreadsheet tool is available, put reports in a doc and tables in a sheet instead. Tell the user where it was saved.
+- **Check back:** end with one dated follow-up: the date (today plus 5 days, written out, for example "Monday, November 9") and the exact question to ask then: "Which of my businesses need a follow-up email?" Say in one line why it needs that wait: most replies come within a few days, and the businesses' statuses stay in HarborRank (`list_saved_businesses`). Add it to the `Follow-ups` list in the SEO folder's `README.md` (create the list if it is missing) so the next session finds it. One follow-up only; don't add reminders or repeat it. If scheduled tasks are available (Cowork and the Claude apps on paid plans), offer once to make this a weekly scheduled task instead, named for the site, so the check runs by itself; the user reviews and confirms the schedule.
+- **Where the output goes:** the teardowns stay in HarborRank on each business (`get_business_teardown`). Save a copy of each teardown with its email drafts as `research/local/<business-slug>.md`. Save it in the project's SEO folder (see `seo-project-setup`); if there is none, ask once whether to create one or where to save instead. If the user prefers a doc or a sheet and a docs or spreadsheet tool is available, put reports in a doc and tables in a sheet instead. Tell the user where it was saved.
 - **Shareable report:** offer to publish each teardown the user wants to send as a shareable report with `create_share_report`: a read-only page at a link the business can open without signing in, which reads better than an attachment. Use the teardown's findings and the fixes you'd make, never the business's private contact details. Publish only after the user says yes; give them the link to paste into the cover email. `delete_share_report` removes it.
 
 ## Guardrails
