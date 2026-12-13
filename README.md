@@ -53,22 +53,25 @@ Then run `/mcp auth harborrank` in Gemini CLI to sign in. The extension adds the
 
 ## Requirements
 
-- A HarborRank account. Start free: new accounts get a 7-day free trial with 1,000 research credits, one project, Search Console, and Google Analytics. You add a card at signup; Basic ($29/month, 15,000 credits a month) starts when the trial ends unless you cancel from Billing first. Backlinks, lead research, and Lighthouse checks need a paid plan, and you can email support@harborrank.com within 7 days of the first charge for a full refund.
+- A HarborRank account. Start free: new accounts get a 7-day free trial with 1,000 research credits, one project, Search Console, and Google Analytics. You add a card at signup; Basic ($29/month, 15,000 credits a month) starts when the trial ends unless you cancel from Billing first. Backlinks, local business research, and Lighthouse checks need a paid plan, and you can email support@harborrank.com within 7 days of the first charge for a full refund.
 - Claude Code, Cursor or Gemini CLI (or another agent that reads `SKILL.md` files and can connect to a remote HTTP MCP server).
 
 ## What the MCP server can do
 
-One remote server, `https://app.harborrank.com/mcp` (Streamable HTTP, OAuth 2.0 with dynamic client registration), with 41 tools:
+One remote server, `https://app.harborrank.com/mcp` (Streamable HTTP, OAuth 2.0 with dynamic client registration), with 60 tools:
 
 | Area | Tools |
 | --- | --- |
-| Your own data (read-only) | `get_search_console_performance`, `inspect_urls`, `get_analytics_report`, `get_landing_page_performance`, `get_ai_referral_traffic` |
-| Keyword research | `research_keywords`, `get_keyword_metrics`, `get_domain_keyword_suggestions`, `save_keywords`, `list_saved_keywords` |
+| Your own data (read-only) | `get_search_console_performance`, `inspect_urls`, `get_analytics_report`, `get_landing_page_performance`, `get_ai_referral_traffic`, `get_search_console_sitemaps`, `get_core_web_vitals` |
+| Keyword research | `research_keywords`, `get_keyword_metrics`, `get_domain_keyword_suggestions`, `save_keywords`, `list_saved_keywords`, `set_cluster_target_page` |
 | Live Google results | `get_serp_results`, `find_serp_competitors`, `get_local_serp_results`, `search_local_businesses`, `get_google_business_questions` |
-| Competitors and links | `get_domain_overview`, `get_ranked_keywords`, `get_backlinks_overview`, `get_backlinks_profile` |
-| Site audits | `run_site_audit`, `get_audit_status`, `get_audit_issues`, `get_audit_pages` |
-| Rank tracking and reports | `get_rank_tracker`, `create_share_report`, `list_share_reports`, `delete_share_report` |
-| Local leads for agencies | `list_business_categories`, `prospect_leads`, `research_lead`, `get_lead_teardown`, `list_leads`, `update_lead`, `set_lead_competitors`, `set_lead_serp_checks`, `set_lead_top_issues` |
+| Competitors and links | `get_domain_overview`, `get_ranked_keywords`, `get_backlinks_overview`, `get_backlinks_profile`, `get_domain_ranks` |
+| Site audits | `run_site_audit`, `get_audit_status`, `get_audit_issues`, `get_audit_pages`, `compare_site_audits` |
+| Rank tracking | `get_rank_tracker`, `get_rank_history`, `check_rankings`, `add_rank_tracker_competitors` |
+| Local rank grids | `run_local_grid`, `get_local_grid` |
+| AI visibility | `ask_ai_models`, `get_ai_brand_visibility`, `get_ai_brand_tracking` |
+| Reports | `get_report`, `create_share_report`, `list_share_reports`, `delete_share_report`, `set_report_branding`, `set_client_report_goals`, `get_client_report_data`, `publish_client_report`, `get_client_report_link` |
+| Local market research | `list_business_categories`, `prospect_leads`, `research_lead`, `get_lead_teardown`, `list_leads`, `update_lead`, `set_lead_competitors`, `set_lead_serp_checks`, `set_lead_top_issues` |
 | Account and projects | `whoami`, `list_projects`, `create_project`, `delete_project`, `get_upgrade_link` |
 
 ## Check that it works
@@ -135,7 +138,7 @@ If you install the files only, connect [HarborRank MCP](https://harborrank.com/d
 | [`/ai-search-visibility`](https://harborrank.com/docs/skills/ai-search-visibility?utm_source=github&utm_medium=readme&utm_campaign=harborrank-skills) | See how often AI assistants send visits and cite the site, which sources they cite instead, and what to change to get cited. |
 | [`/seo-proposal`](https://harborrank.com/docs/skills/seo-proposal?utm_source=github&utm_medium=readme&utm_campaign=harborrank-skills) | Turn a prospect's teardown into an SEO proposal: current state with numbers, opportunity ranges, a 90-day plan, and a cover email. |
 | [`/link-prospecting`](https://harborrank.com/docs/skills/link-prospecting?utm_source=github&utm_medium=readme&utm_campaign=harborrank-skills) | Find qualified link prospects and the angle that makes each one relevant. |
-| [`/lead-teardown`](https://harborrank.com/docs/skills/lead-teardown?utm_source=github&utm_medium=readme&utm_campaign=harborrank-skills) | Prospect local businesses in a trade and city, research each one, and get a one-page teardown to send as the pitch (research needs a paid plan). |
+| [`/lead-teardown`](https://harborrank.com/docs/skills/lead-teardown?utm_source=github&utm_medium=readme&utm_campaign=harborrank-skills) | See which local businesses show up in Google Maps for a trade and city, research each one, and get a one-page SEO teardown to share with the business (research needs a paid plan). |
 
 Docs for every skill: [harborrank.com/docs/skills](https://harborrank.com/docs/skills?utm_source=github&utm_medium=readme&utm_campaign=harborrank-skills). What the skills are for and how they compare: [Claude SEO skills built on live search data](https://harborrank.com/claude-seo-skills?utm_source=github&utm_medium=readme&utm_campaign=harborrank-skills).
 

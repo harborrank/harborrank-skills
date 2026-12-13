@@ -1,5 +1,9 @@
 # Versions
 
+## 1.12.2
+- Wording: the app's Lead Finder is now Local Market Research, and the skills use the app's words (saved businesses, Report shared, cover email). Tool names are unchanged.
+- `lead-teardown`, `seo-proposal`, `link-prospecting` and `seo-coach` updated to match; no workflow steps changed.
+
 ## 1.12.1
 - `ai-search-visibility` uses the new AI visibility tools: `get_ai_brand_visibility` for mentions and share of voice, `ask_ai_models` to sample ChatGPT, Claude, Gemini and Perplexity, and `get_ai_brand_tracking` for the trend. `get_serp_results` now returns the AI Overview text and the pages it cites. Asking the assistants by hand stays as the fallback without a paid plan.
 

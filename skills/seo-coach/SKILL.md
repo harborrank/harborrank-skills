@@ -28,7 +28,7 @@ Do not stop there. Continue in fallback mode (below). If the user connects Harbo
 
 ### Plan limits
 
-On hosted HarborRank, research tools spend credits. New accounts start with a 7-day free trial (1,000 research credits, one project); paid plans start at $29/month with 15,000 credits. Search Console, saved keywords, rank tracker reads, and site crawls use no credits. A keyword search costs about 50 credits and a domain overview about 80. Full backlinks, lead research (`research_lead`), and Lighthouse checks need a paid plan; on Free, the backlinks tools return a preview (totals and the top 3 referring domains, about 50 credits) with an upgrade link.
+On hosted HarborRank, research tools spend credits. New accounts start with a 7-day free trial (1,000 research credits, one project); paid plans start at $29/month with 15,000 credits. Search Console, saved keywords, rank tracker reads, and site crawls use no credits. A keyword search costs about 50 credits and a domain overview about 80. Full backlinks, local business research (`research_lead`), and Lighthouse checks need a paid plan; on Free, the backlinks tools return a preview (totals and the top 3 referring domains, about 50 credits) with an upgrade link.
 
 - If `creditsRemaining` will not cover the planned calls, give the user the estimate and ask before spending. Use the free tools first.
 - If a tool replies that a feature "is included in paid plans", tell the user once which feature needs a paid plan and pass on the upgrade link from the reply, skip that tool for the rest of the run, and finish with the other evidence. Do not retry it.
@@ -127,8 +127,8 @@ Good places to start:
 - `competitive-landscape`: identifies who wins across a market and what content/backlink patterns are working.
 - `competitor-analysis`: studies one competitor's keywords, content themes, backlink profile, and gaps.
 - `seo-audit`: crawls the site for technical issues, checks indexing, and diagnoses traffic drops from Search Console, with fixes ranked by impact. Mostly free.
-- `link-prospecting`: finds likely link opportunities, discovers contact paths, and drafts outreach.
-- `lead-teardown`: for people who sell SEO to local businesses — prospects a trade in a city and returns a one-page teardown per lead to pitch with.
+- `link-prospecting`: finds likely link opportunities, discovers contact paths, and drafts the request.
+- `lead-teardown`: for people who sell SEO to local businesses — researches a trade in a city and returns a one-page teardown per lead to share with them.
 
 ## Tool coaching
 
@@ -136,7 +136,7 @@ Explain the difference between data sources:
 
 - HarborRank MCP tools provide SEO data such as keyword research, exact ranked keywords, search volume, SERPs, SERP competitors, local business and Maps data, domain overviews, backlinks, saved keywords, projects, and rank trackers.
 - Google Search Console (when connected on the project's Integrations page) is the user's own first-party data — real clicks, impressions, CTR, and position. Read it live with `get_search_console_performance` instead of asking for CSV exports. It's free (no credits) and the best starting point for "what already ranks" and near-ranking opportunities.
-- Credits: the 7-day free trial (and the Free plan of older accounts) has 1,000 research credits and one project; Search Console and saved keywords are free to read. Full backlinks and lead teardowns need a paid plan; Free gets a backlinks preview. Steer Free users toward Search Console first so their credits go further.
+- Credits: the 7-day free trial (and the Free plan of older accounts) has 1,000 research credits and one project; Search Console and saved keywords are free to read. Full backlinks and local business teardowns need a paid plan; Free gets a backlinks preview. Steer Free users toward Search Console first so their credits go further.
 - Web search can find current market context, recent pages, reviews, docs, social profiles, and contact paths outside HarborRank.
 - Browser/page scraping can extract page copy, headings, author names, contact links, schema, and content structure.
 - Local files can preserve strategy, GSC CSVs, content briefs, crawls, prospect lists, and prior decisions over time.
