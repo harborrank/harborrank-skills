@@ -1,6 +1,6 @@
 ---
 name: seo-proposal
-description: "For agencies and freelancers: build a full SEO proposal for a prospect who replied or a client the user is pitching. Covers the current state with numbers and sources (visibility, rankings, Google Maps position for local businesses, technical issues, competitors who outrank them), the opportunity (keywords and pages with volume and difficulty, a realistic range of outcomes, never guaranteed rankings or traffic), a 90-day plan with monthly deliverables, what the client must provide, how results will be reported, and pricing options the user supplies. Ends with the proposal doc and a short cover email. Reuses the lead's teardown when one exists. Use when the user asks for an SEO proposal, to pitch a client, a scope of work, an SEO audit for a prospect, to win an SEO client, or an agency proposal. For cold outreach to new local leads, use lead-teardown instead."
+description: "For agencies and freelancers: build a full SEO proposal for a prospect who replied or a client the user is pitching. Covers the current state with numbers and sources (visibility, rankings, Google Maps position for local businesses, technical issues, competitors who outrank them), the opportunity (keywords and pages with volume and difficulty, a realistic range of outcomes, never guaranteed rankings or traffic), a 90-day plan with monthly deliverables, what the client must provide, how results will be reported, and pricing options the user supplies. Ends with the proposal doc and a short cover email. Reuses the business's teardown when one exists. Use when the user asks for an SEO proposal, to pitch a client, a scope of work, an SEO audit for a prospect, to win an SEO client, or an agency proposal. To research local businesses you have not worked with yet, use lead-teardown instead."
 ---
 
 # HarborRank SEO Proposal
@@ -28,9 +28,9 @@ Do not stop there. Continue in fallback mode (below). If the user connects Harbo
 
 ### Plan limits
 
-On hosted HarborRank, research tools spend credits. New accounts start with a 7-day free trial (1,000 research credits, one project); paid plans start at $29/month with 15,000 credits. Search Console, saved keywords, rank tracker reads, and site crawls use no credits. A keyword search costs about 50 credits and a domain overview about 80. Full backlinks, lead research (`research_lead`), and Lighthouse checks need a paid plan; on Free, the backlinks tools return a preview (totals and the top 3 referring domains, about 50 credits) with an upgrade link.
+On hosted HarborRank, research tools spend credits. New accounts start with a 7-day free trial (1,000 research credits, one project); paid plans start at $29/month with 15,000 credits. Search Console, saved keywords, rank tracker reads, and site crawls use no credits. A keyword search costs about 50 credits and a domain overview about 80. Full backlinks, local business research (`research_lead`), and Lighthouse checks need a paid plan; on Free, the backlinks tools return a preview (totals and the top 3 referring domains, about 50 credits) with an upgrade link.
 
-A lead that already has a teardown costs nothing to reuse: read it with `get_lead_teardown` and spend credits only on the evidence it lacks.
+A business that already has a teardown costs nothing to reuse: read it with `get_lead_teardown` and spend credits only on the evidence it lacks.
 
 - If `creditsRemaining` will not cover the planned calls, give the user the estimate and ask before spending. Use the free tools first.
 - If a tool replies that a feature "is included in paid plans", tell the user once which feature needs a paid plan and pass on the upgrade link from the reply, skip that tool for the rest of the run, and finish with the other evidence. Do not retry it.
@@ -62,15 +62,15 @@ Traffic, search volume, keyword difficulty, CPC, keyword counts, rankings, backl
 
 ## Required inputs
 
-- `projectId` (from `list_projects`): the project that holds the lead, or the agency's own project. Do not create a client project before the prospect signs.
+- `projectId` (from `list_projects`): the project that holds the business, or the agency's own project. Do not create a client project before the prospect signs.
 - The prospect's domain, and for a local business its name and city or Maps listing
 - What the prospect asked for or cares about (from their reply, a call, or the user)
 - The agency's pricing options, deliverables it does and does not offer, and the sender's name. Ask once; if the user has no prices yet, leave `[price]` placeholders.
 
 ## HarborRank MCP tools
 
-- `list_leads`, `get_lead_teardown`: find the prospect among saved leads and reuse its teardown (Maps positions from three points, top-three competitors, money keywords, site findings).
-- `research_lead`: build the teardown for a saved local lead that has none. Requires a paid plan on hosted HarborRank.
+- `list_leads`, `get_lead_teardown`: find the prospect among saved businesses and reuse its teardown (Maps positions from three points, top-three competitors, money keywords, site findings).
+- `research_lead`: build the teardown for a saved local business that has none. Requires a paid plan on hosted HarborRank.
 - `get_domain_overview`: the domain's organic footprint (keywords, estimated traffic, top pages).
 - `get_ranked_keywords`: the keywords and pages the domain ranks for, with position, volume, KD and ranking URL. The source for striking-distance terms (positions 5 to 20).
 - `get_keyword_metrics`: volume, KD, intent and CPC for the target keyword list.
@@ -79,19 +79,19 @@ Traffic, search volume, keyword difficulty, CPC, keyword counts, rankings, backl
 - `find_serp_competitors`: the domains that compete across the target keyword set.
 - `get_backlinks_overview`: backlinks and referring domains for the prospect and its top competitor. A preview on Free.
 - `run_site_audit`, `get_audit_status`, `get_audit_issues`: crawl the prospect's site for technical issues. Crawls use no credits; Lighthouse needs a paid plan.
-- `update_lead`: set the lead's status and notes once the proposal is sent.
+- `update_lead`: set the business's status and notes once the proposal is sent.
 - `create_share_report`: publish the finished work as a read-only page at a shareable link (see "Shareable report" below). Only after the user agrees.
 
 ## Workflow
 
 If the project's SEO folder has `seo-context.md`, read it first for the site, market, audience, competitors and goals; otherwise ask only what this workflow needs.
 
-1. Call `list_projects`, then `list_leads`. If the prospect is a saved lead with a teardown, read it with `get_lead_teardown` and the earlier email in `outreach/leads/<business-slug>.md`, so the proposal continues that conversation. If it is a local lead with no teardown, offer `research_lead` (paid plan) before the steps below.
+1. Call `list_projects`, then `list_leads`. If the prospect is a saved business with a teardown, read it with `get_lead_teardown` and the earlier email in `research/local/<business-slug>.md`, so the proposal continues that conversation. If it is a local business with no teardown, offer `research_lead` (paid plan) before the steps below.
 2. Collect the inputs above. Tell the user which calls you plan and the approximate credit cost before spending.
 3. Current visibility: `get_domain_overview` and `get_ranked_keywords` for the prospect's domain in its market. Note keyword count, the pages that earn the most, and the terms in positions 5 to 20.
 4. Local businesses: take Maps positions from the teardown. Without one, run `get_local_serp_results` for the primary service keyword at the business location and record its position and who holds the top three.
 5. Competitors: `find_serp_competitors` on the target keyword set, then `get_domain_overview` for the one or two that outrank the prospect most often. Add `get_backlinks_overview` for the prospect and the top competitor when links look like the gap.
-6. Technical state: `run_site_audit` on the prospect's site, poll `get_audit_status`, then read `get_audit_issues`. Keep the issues that affect rankings or leads, with page counts. Skip if the teardown's crawl already covers the site and the prospect wants local work only.
+6. Technical state: `run_site_audit` on the prospect's site, poll `get_audit_status`, then read `get_audit_issues`. Keep the issues that affect rankings or enquiries, with page counts. Skip if the teardown's crawl already covers the site and the prospect wants local work only.
 7. The opportunity: build a target list of 10 to 30 keywords from the striking-distance terms, competitor-owned terms and the prospect's services. Hydrate it with `get_keyword_metrics` and check two or three of the main ones with `get_serp_results`. Group them into pages: existing pages to improve and new pages to build.
 8. The range of outcomes: give a low and high case, never one number and never a guarantee. Base it on the data: the summed volume of the target keywords, the positions now, and the positions the top competitors hold. If you convert positions to visits, state the click-through assumption and label the result "estimate". Say what the range depends on (the client's approvals, content, reviews, competition).
 9. The 90-day plan: month 1 fixes and foundations (top audit issues, tracking, Google Business Profile for local), month 2 the highest-value pages, month 3 the next pages, links or citations, and the first full report. List concrete deliverables per month that the agency actually offers.
@@ -120,14 +120,14 @@ Plain language for a business owner, each SEO term glossed once.
 - **Cover email:** about 120 words. The prospect's name, one finding from the proposal with its number, what the 90 days deliver, the link or attachment, and one clear next step (a call). No pricing beyond what the user approves.
 
 - **Next workflow:** end with one recommended next workflow, the reason for it, and the input it starts from. Default: `seo-project-setup` once the prospect signs, so the work starts with goals, positioning and Search Console, using this proposal's keyword list. If the prospect is local, recommend `local-seo` for the Maps work in month 1 instead.
-- **Check back:** end with one dated follow-up: the date (today plus 5 days, written out, for example "Monday, November 9") and the exact question to ask then: "Has <prospect> replied to the SEO proposal?" Say in one line why it needs that wait: prospects usually answer a proposal within a few days, and the lead's status stays in HarborRank (`list_leads`). Add it to the `Follow-ups` list in the SEO folder's `README.md` (create the list if it is missing) so the next session finds it. One follow-up only; don't add reminders or repeat it. If scheduled tasks are available (Cowork and the Claude apps on paid plans), offer once to make this a weekly scheduled task instead, named for the site, so the check runs by itself; the user reviews and confirms the schedule.
+- **Check back:** end with one dated follow-up: the date (today plus 5 days, written out, for example "Monday, November 9") and the exact question to ask then: "Has <prospect> replied to the SEO proposal?" Say in one line why it needs that wait: prospects usually answer a proposal within a few days, and the business's status stays in HarborRank (`list_leads`). Add it to the `Follow-ups` list in the SEO folder's `README.md` (create the list if it is missing) so the next session finds it. One follow-up only; don't add reminders or repeat it. If scheduled tasks are available (Cowork and the Claude apps on paid plans), offer once to make this a weekly scheduled task instead, named for the site, so the check runs by itself; the user reviews and confirms the schedule.
 - **Where the output goes:** the proposal as `proposals/<prospect-slug>-<YYYY-MM-DD>.md` and the cover email as `proposals/<prospect-slug>-email.md`. Save it in the project's SEO folder (see `seo-project-setup`); if there is none, ask once whether to create one or where to save instead. If the user prefers a doc or a sheet and a docs or spreadsheet tool is available, put reports in a doc and tables in a sheet instead. Tell the user where it was saved. When the user sends it, `update_lead` with a note that the proposal went out.
 - **Shareable report:** once the work is done, offer one time to publish the proposal as a shareable report with `create_share_report`: a read-only page at a link the prospect can open without signing in. Write it from this output: summary first, then the 90-day plan, then the supporting tables. Include pricing only if the user wants it on the page. Publish only after the user says yes, and never include the prospect's private contact details or account data. Give them the link to paste into the cover email; `delete_share_report` removes it.
 
 ## Guardrails
 
 - Never invent a number. Every figure comes from a tool result, the teardown, or a file the user provided; write `unknown` otherwise.
-- Never promise or guarantee rankings, traffic, leads or revenue. Ranges are estimates, labelled with their basis.
+- Never promise or guarantee rankings, traffic, enquiries or revenue. Ranges are estimates, labelled with their basis.
 - Never invent the agency's prices, packages, deliverables or past results. Ask, or leave placeholders.
 - Do not overstate the problem to win the deal. Report issues at their real scale, with page counts.
 - State the credit cost before the research calls, and reuse the teardown before running new ones.

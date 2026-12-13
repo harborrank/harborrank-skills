@@ -1,6 +1,6 @@
 ---
 name: link-prospecting
-description: "Find link-building prospects for a page or asset: resource pages, listicles, publishers, and local sites from live SERPs and competitor backlinks, with contact paths and personalized outreach drafts. Use when the user wants backlinks, link building, guest post or PR targets, outreach emails for links, or the sites that link to a competitor."
+description: "Find link-building prospects for a page or asset: resource pages, listicles, publishers, and local sites from live SERPs and competitor backlinks, with contact paths and personalized request drafts. Use when the user wants backlinks, link building, guest post or PR targets, cover emails for links, or the sites that link to a competitor."
 ---
 
 # HarborRank Link Prospecting
@@ -28,7 +28,7 @@ Do not stop there. Continue in fallback mode (below). If the user connects Harbo
 
 ### Plan limits
 
-On hosted HarborRank, research tools spend credits. New accounts start with a 7-day free trial (1,000 research credits, one project); paid plans start at $29/month with 15,000 credits. Search Console, saved keywords, rank tracker reads, and site crawls use no credits. A keyword search costs about 50 credits and a domain overview about 80. Full backlinks, lead research (`research_lead`), and Lighthouse checks need a paid plan; on Free, the backlinks tools return a preview (totals and the top 3 referring domains, about 50 credits) with an upgrade link.
+On hosted HarborRank, research tools spend credits. New accounts start with a 7-day free trial (1,000 research credits, one project); paid plans start at $29/month with 15,000 credits. Search Console, saved keywords, rank tracker reads, and site crawls use no credits. A keyword search costs about 50 credits and a domain overview about 80. Full backlinks, local business research (`research_lead`), and Lighthouse checks need a paid plan; on Free, the backlinks tools return a preview (totals and the top 3 referring domains, about 50 credits) with an upgrade link.
 
 - If `creditsRemaining` will not cover the planned calls, give the user the estimate and ask before spending. Use the free tools first.
 - If a tool replies that a feature "is included in paid plans", tell the user once which feature needs a paid plan and pass on the upgrade link from the reply, skip that tool for the rest of the run, and finish with the other evidence. Do not retry it.
@@ -44,7 +44,7 @@ Use this mode only when Step 0 finds no connection. It works from web search, pa
 **Can still do**
 
 - Run the prospecting query patterns through web search instead of `get_serp_results`, then filter prospects as usual.
-- Read prospect pages to qualify relevance and choose the outreach angle.
+- Read prospect pages to qualify relevance and choose the angle.
 - Discover contact paths and draft outreach as usual; those steps already use web and browser tools.
 - Skip competitor backlink analysis.
 
@@ -122,20 +122,20 @@ Use `get_serp_results` in batches for the most relevant patterns. Send at most 1
    - Keep topical relevance and editorial pages.
    - Prioritize articles, directories, resource pages, comparisons, statistics pages, templates, and curated lists.
    - Deprioritize homepages, login pages, thin affiliate pages, spam, unrelated forums, and direct competitors unless a comparison angle is valid.
-7. For each good prospect, define the outreach angle:
+7. For each good prospect, define the angle:
    - Broken/missing resource
    - Better current data
    - Useful tool/template
    - Alternative or comparison inclusion
    - Expert quote or supporting reference
 8. For the strongest prospects, visit or search the prospect site to find the best contact path.
-9. Draft outreach messages. If contact details were found, include the source. If not, list the next best contact-discovery path.
+9. Draft the requests. If contact details were found, include the source. If not, list the next best contact-discovery path.
 
 ## Output format
 
 Start with:
 
-- Best outreach angle
+- Best angle
 - Highest-priority prospect type
 - Any data limitations
 
@@ -144,7 +144,7 @@ Then include:
 | Prospect URL | Site/domain | Source | Relevance | Suggested angle | Contact path | Priority |
 | ------------ | ----------- | ------ | --------- | --------------- | ------------ | -------- |
 
-Then provide 2-3 reusable outreach drafts:
+Then provide 2-3 reusable request drafts:
 
 - Resource/list inclusion
 - Article update/reference suggestion
