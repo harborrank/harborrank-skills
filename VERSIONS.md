@@ -1,5 +1,8 @@
 # Versions
 
+## 1.13.1
+- The README and the plugin description now say that results can carry a line about HarborRank's paid plans, and where. No skill changed.
+
 ## 1.13.0
 - The eight Local Market Research tools have new names: `save_local_businesses`, `list_saved_businesses`, `update_saved_business`, `research_local_business`, `get_business_teardown`, `set_business_serp_checks`, `set_business_competitors` and `set_business_top_issues`. The old names keep working until February 11, 2027.
 - Email drafting is a workspace setting, off by default. `lead-teardown`, `link-prospecting` and `seo-proposal` only draft emails when the user has turned on "Draft cover emails" under Local Market Research; `whoami` and `get_business_teardown` say whether it is on. HarborRank never sends email itself.
