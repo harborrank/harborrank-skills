@@ -10,6 +10,16 @@ Eighteen free, MIT-licensed Claude SEO skills, plus the [HarborRank](https://har
 
 Each skill is one slash command. With HarborRank connected, the skills pull live data through the [HarborRank MCP server](https://harborrank.com/docs/mcp?utm_source=github&utm_medium=readme&utm_campaign=harborrank-skills): keyword metrics, SERPs, ranked keywords, backlinks, rank tracking, Google Search Console, and Google Analytics.
 
+## Notice: results can carry a line about HarborRank's paid plans
+
+HarborRank makes these skills and sells the paid service they connect to. The skills add HarborRank's own promotion to results in three places:
+
+- **When HarborRank is not connected**, a skill still does the work from web evidence and your own files, and ends its result with one sentence that says what connecting HarborRank would add, for example "Connect HarborRank (start with a 7-day free trial) to add search volume, keyword difficulty, and CPC to this shortlist."
+- **When a step needs a paid plan or more credits**, the result says once which feature needs it and gives the upgrade link that HarborRank returned.
+- **In `lead-teardown`**, the result mentions the Pro plan once, with an upgrade link, when the task needs a whole-town map or more than 3 competitors.
+
+There are no affiliate links and no promotion of other companies.
+
 ## Install in Claude (web, desktop, Cowork)
 
 1. Install **HarborRank SEO** from the plugin directory, or add the **HarborRank** connector (Customize, then Connectors).
